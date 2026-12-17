@@ -147,7 +147,10 @@ app.MapCspReports();
 // SPA fallback — any non-API route serves the app shell.
 app.MapFallbackToFile("index.html");
 
-app.Run();
+await app.RunAsync();
 
 // Exposed for WebApplicationFactory-based integration tests.
-public partial class Program;
+public partial class Program
+{
+    protected Program() { }
+}

@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace PbsBrowser.Api.Pbs;
 
 /// <summary>
@@ -118,12 +120,12 @@ public static class CatalogParser
     {
         var parts = absolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
         var current = root;
-        var built = string.Empty;
+        var built = new StringBuilder();
 
         for (var i = 0; i < parts.Length; i++)
         {
             var name = parts[i];
-            built += "/" + name;
+            built.Append('/').Append(name);
             var last = i == parts.Length - 1;
 
             var child = current.Children.FirstOrDefault(c => c.Name == name);
@@ -132,7 +134,7 @@ public static class CatalogParser
                 child = new CatalogNode
                 {
                     Name = name,
-                    Path = built,
+                    Path = built.ToString(),
                     IsDir = !last || isDir,
                     Size = last ? size : null,
                 };
