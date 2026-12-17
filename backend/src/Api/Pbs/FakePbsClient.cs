@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 namespace PbsBrowser.Api.Pbs;
@@ -30,11 +31,11 @@ public sealed class FakePbsClient : IPbsClient
         Task.FromResult<IReadOnlyList<SnapshotInfo>>(
         [
             new SnapshotInfo("host/grafana/2026-07-01T04:30:00Z", "host", "grafana",
-                DateTimeOffset.Parse("2026-07-01T04:30:00Z"), 1_200_000, "daily"),
+                DateTimeOffset.Parse("2026-07-01T04:30:00Z", CultureInfo.InvariantCulture, DateTimeStyles.None), 1_200_000, "daily"),
             new SnapshotInfo("host/node-red/2026-06-30T04:00:00Z", "host", "node-red",
-                DateTimeOffset.Parse("2026-06-30T04:00:00Z"), 800_000, null),
+                DateTimeOffset.Parse("2026-06-30T04:00:00Z", CultureInfo.InvariantCulture, DateTimeStyles.None), 800_000, null),
             new SnapshotInfo("vm/100/2026-06-29T02:15:00Z", "vm", "100",
-                DateTimeOffset.Parse("2026-06-29T02:15:00Z"), 42_000_000_000, null),
+                DateTimeOffset.Parse("2026-06-29T02:15:00Z", CultureInfo.InvariantCulture, DateTimeStyles.None), 42_000_000_000, null),
         ]);
 
     public Task<IReadOnlyList<ArchiveInfo>> ListArchivesAsync(string snapshot, CancellationToken ct) =>

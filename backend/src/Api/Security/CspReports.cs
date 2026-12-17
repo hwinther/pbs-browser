@@ -108,9 +108,11 @@ internal static class CspReports
 
             using (logger.BeginScope(attributes))
             {
+#pragma warning disable S6674 // Dotted names are deliberate: they become OpenTelemetry log attributes
                 logger.LogWarning(
                     "CSP {csp.disposition}: {csp.effective_directive} {csp.blocked_uri} on {csp.document_uri}",
                     report.Disposition, report.EffectiveDirective, report.BlockedUri, report.DocumentUri);
+#pragma warning restore S6674
             }
         }
     }
