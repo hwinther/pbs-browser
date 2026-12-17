@@ -121,7 +121,7 @@ public class ApiEndpointTests(WebApplicationFactory<Program> factory) : IClassFi
 
         var resp = await client.GetAsync("/api/snapshots", Ct);
 
-        resp.EnsureSuccessStatusCode();
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
     }
 
     [Fact]
