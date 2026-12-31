@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# Single image for pbs-browser: Vite/React SPA + ASP.NET Core 10 API + the proxmox-backup-client
+# Single image for pbs-browser: Vite/React SPA + ASP.NET Core 11 API + the proxmox-backup-client
 # binary it shells out to. linux/amd64 ONLY — Proxmox ships proxmox-backup-client-static for amd64
 # only (see images/proxmox-pbs-backup-client in the infra repo for the same install pattern).
 
@@ -48,7 +48,7 @@ RUN dotnet publish backend/src/Api/Api.csproj -c Release -o /app/publish /p:UseA
 # 4) Runtime — chiseled: no shell, no apt, only what .NET needs (the PBS client is static, and
 # InvariantGlobalization means no ICU). Debug with PBS_DEBUG=1 or an ephemeral `kubectl debug`
 # container, not `kubectl exec ... sh`.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled AS final
 WORKDIR /app
 COPY --from=backend /app/publish ./
 COPY --from=pbs-client /out/proxmox-backup-client /usr/bin/proxmox-backup-client
