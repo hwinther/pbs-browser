@@ -10,7 +10,7 @@ CLI (which holds the decryption keyfile) behind a small HTTP API + SPA. There is
 
 ## Layout
 
-- `backend/` — ASP.NET Core 10 Minimal API (`PbsBrowser.slnx`, project `src/Api`, tests `tests/Api.Tests`).
+- `backend/` — ASP.NET Core 11 Minimal API (`PbsBrowser.slnx`, project `src/Api`, tests `tests/Api.Tests`).
 - `frontend/` — Vite + React + TypeScript SPA, built into `backend/src/Api/wwwroot` at image build.
 - `Dockerfile` — single multi-stage image (frontend build → pbs-client-static → dotnet publish → runtime).
 - `deploy/` — workload manifests (Deployment, Service, Ingress), shipped as a signed OCI artifact

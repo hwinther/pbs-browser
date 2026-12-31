@@ -26,7 +26,7 @@ See the design note in the infra repo: `proxmox/docs/pbs-encrypted-backup-web-vi
 
 Single container, no database:
 
-- **backend/** — ASP.NET Core 10 Minimal API. Wraps the `proxmox-backup-client` binary (invoked via
+- **backend/** — ASP.NET Core 11 Minimal API. Wraps the `proxmox-backup-client` binary (invoked via
   an argument array — never a shell string) to list snapshots, dump the catalog (metadata only, cheap
   to decrypt) to build a file tree, and restore one file via a targeted `--pattern` extract. Also
   serves the built SPA from `wwwroot`.
